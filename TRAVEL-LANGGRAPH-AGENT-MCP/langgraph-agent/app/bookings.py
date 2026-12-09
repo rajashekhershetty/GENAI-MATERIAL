@@ -41,7 +41,7 @@ def _booking_pool() -> Optional[NullConnectionPool]:
     if not BOOKINGS_TABLE_ENABLED:
         return None
     if not LANGGRAPH_POSTGRES_URI:
-        logger.warning("Bookings table is enabled but LANGGRAPH_POSTGRES_URI/DATABASE_URL is missing")
+        logger.warning("Bookings table is enabled, but LANGGRAPH_POSTGRES_URI/DATABASE_URL is missing")
         return None
     if _pool is None:
         _pool = NullConnectionPool(
